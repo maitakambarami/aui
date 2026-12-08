@@ -1,0 +1,3 @@
+import {LitElement,html,css}from'lit';import{customElement}from'lit/decorators.js';import{shared}from'../styles';
+@customElement('mui-container')export class MuiContainer extends LitElement{static styles=[shared,css`:host{display:block;max-width:var(--mui-content-max);margin-inline:auto;padding-inline:var(--mui-space-4)}@media(min-width:48rem){:host{padding-inline:var(--mui-space-8)}}`];render(){return html`<slot></slot>`}}
+@customElement('mui-stack')export class MuiStack extends LitElement{static styles=[shared,css`:host{display:flex;flex-direction:column;gap:var(--mui-space-4)}`];render(){return html`<slot></slot>`}}

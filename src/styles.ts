@@ -1,0 +1,1 @@
+import {css} from 'lit'; export const shared=css`:host{font-family:var(--mui-font-sans);color:var(--mui-text);box-sizing:border-box}*,*:before,*:after{box-sizing:inherit}:focus-visible{outline:none;box-shadow:var(--mui-focus)}button,input{font:inherit}`;

@@ -1,0 +1,1 @@
+import{describe,expect,it}from'vitest';describe('mui-button',()=>{it('renders a native button',async()=>{const el=document.createElement('mui-button');el.textContent='Save';document.body.append(el);await(el as any).updateComplete;expect(el.shadowRoot?.querySelector('button')?.textContent).toContain('Save');el.remove()})});
