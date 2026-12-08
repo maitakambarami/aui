@@ -1,6 +1,6 @@
-# MUI Design System
+# AUI Design System
 
-Framework-independent Lit + TypeScript MVP using the provisional `mui-` prefix. It includes token layers, Shadow DOM components, slots, CSS parts, composed custom events, four demo themes, light/dark mode, a Vite demo, Vitest, and GitHub Actions.
+Framework-independent Lit + TypeScript MVP using the provisional `aui-` prefix. It includes token layers, Shadow DOM components, slots, CSS parts, composed custom events, four demo themes, light/dark mode, a Vite demo, Vitest, and GitHub Actions.
 
 Run `npm install`, `npm run dev`, `npm test`, or `npm run build`. The detailed walkthrough is in [docs/architecture.md](docs/architecture.md).
 

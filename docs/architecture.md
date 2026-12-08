@@ -1,8 +1,8 @@
-# MUI Design System: architecture guide
+# AUI Design System: architecture guide
 
 ## 1. What this project is
 
-MUI is a framework-independent design system. The reusable product is a set of standards-based custom elements, not a Drupal theme and not a React component library.
+AUI is a framework-independent design system. The reusable product is a set of standards-based custom elements, not a Drupal theme and not a React component library.
 
 The same component can be used in:
 
@@ -11,7 +11,7 @@ The same component can be used in:
 - Plain HTML sites
 - Other frameworks that support custom elements
 
-Components are prefixed with `mui-` provisionally to reduce naming collisions.
+Components are prefixed with `aui-` provisionally to reduce naming collisions.
 
 ## 2. Repository map
 
@@ -37,19 +37,19 @@ Components are prefixed with `mui-` provisionally to reduce naming collisions.
 
 Tokens live in `src/tokens.css` and are intentionally independent of components.
 
-Primitive tokens describe raw values, such as a blue colour or a spacing unit. Semantic tokens describe purpose, such as `--mui-primary`, `--mui-bg`, and `--mui-text`. Components consume semantic tokens wherever possible.
+Primitive tokens describe raw values, such as a blue colour or a spacing unit. Semantic tokens describe purpose, such as `--aui-primary`, `--aui-bg`, and `--aui-text`. Components consume semantic tokens wherever possible.
 
 This gives themes a stable contract:
 
 ```css
 :root {
-  --mui-primary: #1479d1;
-  --mui-bg: #ffffff;
-  --mui-text: #17202e;
+  --aui-primary: #1479d1;
+  --aui-bg: #ffffff;
+  --aui-text: #17202e;
 }
 
 :root[data-theme="kitapickup"] {
-  --mui-primary: #0f766e;
+  --aui-primary: #0f766e;
 }
 ```
 
@@ -64,7 +64,7 @@ Lit provides a small standards-based layer for rendering and reactive properties
 Because global Tailwind classes do not automatically cross the Shadow DOM boundary, internal component styles use Lit CSS and CSS variables. Consumers can customize selected internals through CSS custom properties and exposed CSS parts, for example:
 
 ```css
-mui-button::part(button) {
+aui-button::part(button) {
   letter-spacing: .02em;
 }
 ```
@@ -72,15 +72,15 @@ mui-button::part(button) {
 Slots allow consumers to provide framework-independent content without unsafe HTML rendering:
 
 ```html
-<mui-card>
+<aui-card>
   <h2 slot="title">A server-rendered heading</h2>
   <p>Card content.</p>
-</mui-card>
+</aui-card>
 ```
 
 ## 5. Component walkthrough
 
-### `mui-button`
+### `aui-button`
 
 Properties:
 
@@ -90,22 +90,22 @@ Properties:
 It renders a native `<button>`, so keyboard interaction and form semantics remain available. Its internal button is exposed as `part="button"`.
 
 ```html
-<mui-button variant="primary">Save changes</mui-button>
-<mui-button variant="secondary">Cancel</mui-button>
+<aui-button variant="primary">Save changes</aui-button>
+<aui-button variant="secondary">Cancel</aui-button>
 ```
 
-### `mui-card`
+### `aui-card`
 
 The `title` slot provides a structured heading area while the default slot holds body content.
 
 ```html
-<mui-card>
+<aui-card>
   <h2 slot="title">Profile</h2>
   <p>Account details.</p>
-</mui-card>
+</aui-card>
 ```
 
-### `mui-input`
+### `aui-input`
 
 Properties:
 
@@ -114,24 +114,24 @@ Properties:
 - `placeholder`
 - `required`
 
-When its value changes it emits a composed, bubbling `mui-input` event. `composed: true` is important because it allows listeners outside the Shadow DOM to receive the event.
+When its value changes it emits a composed, bubbling `aui-input` event. `composed: true` is important because it allows listeners outside the Shadow DOM to receive the event.
 
 ```js
-document.querySelector('mui-input').addEventListener('mui-input', (event) => {
+document.querySelector('aui-input').addEventListener('aui-input', (event) => {
   console.log(event.detail.value);
 });
 ```
 
-### `mui-container` and `mui-stack`
+### `aui-container` and `aui-stack`
 
-These are layout primitives. `mui-container` provides a responsive max-width and horizontal padding. `mui-stack` provides vertical spacing without requiring a framework utility class.
+These are layout primitives. `aui-container` provides a responsive max-width and horizontal padding. `aui-stack` provides vertical spacing without requiring a framework utility class.
 
 ## 6. Entry points and package use
 
 The current full-library entry point is:
 
 ```ts
-import 'mui-design-system';
+import 'aui-design-system';
 ```
 
 Individual modules can be imported during development:
@@ -173,11 +173,11 @@ The current button story is the starting pattern for the remaining components.
 
 ## 9. Drupal integration boundary
 
-Drupal owns content, routing, permissions, and server-rendered markup. MUI owns presentation and interaction.
+Drupal owns content, routing, permissions, and server-rendered markup. AUI owns presentation and interaction.
 
 Typical flow:
 
-1. Build or install the MUI package.
+1. Build or install the AUI package.
 2. Add the ESM bundle and tokens CSS to a Drupal `libraries.yml` definition.
 3. Attach that library in Twig or an SDC.
 4. Pass fields into attributes and slots.
@@ -197,8 +197,8 @@ useEffect(() => {
   const onInput = (event: Event) => {
     const value = (event as CustomEvent<{ value: string }>).detail.value;
   };
-  element?.addEventListener('mui-input', onInput);
-  return () => element?.removeEventListener('mui-input', onInput);
+  element?.addEventListener('aui-input', onInput);
+  return () => element?.removeEventListener('aui-input', onInput);
 }, []);
 ```
 
